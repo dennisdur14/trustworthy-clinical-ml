@@ -1,0 +1,216 @@
+{
+  "created_utc": "2026-11-27T22:33:14+00:00",
+  "dataset": "Diabetes 130-US Hospitals 1999-2008 (UCI #296)",
+  "target": "30-day readmission (readmitted == '<30')",
+  "intended_use": "Rank adult inpatients with diabetes at discharge by risk of 30-day readmission so that a transitional-care team can prioritise follow-up calls. Decision support only: not for denying or rationing care.",
+  "default_alert_rate": 0.2,
+  "cohort_flow": [
+    {
+      "step": "All encounters in source file",
+      "encounters": 101766,
+      "patients": 71518,
+      "removed": 0
+    },
+    {
+      "step": "Exclude death / hospice discharges",
+      "encounters": 99343,
+      "patients": 69990,
+      "removed": 2423
+    },
+    {
+      "step": "Exclude unknown/invalid sex",
+      "encounters": 99340,
+      "patients": 69987,
+      "removed": 3
+    }
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "encounters": 59512,
+      "patients": 41991,
+      "readmit_rate": 0.11375856970022853
+    },
+    {
+      "split": "calib",
+      "encounters": 20055,
+      "patients": 13998,
+      "readmit_rate": 0.11468461730241834
+    },
+    {
+      "split": "test",
+      "encounters": 19773,
+      "patients": 13998,
+      "readmit_rate": 0.11348808981945077
+    }
+  ],
+  "hyperparameters": {
+    "logreg": {
+      "C": 0.004207988669606638
+    },
+    "xgboost": {
+      "colsample_bytree": 0.8105398159072941,
+      "learning_rate": 0.03738105868191797,
+      "max_depth": 5,
+      "min_child_weight": 6.938901412739395,
+      "n_estimators": 184,
+      "reg_alpha": 2.3096644596472733,
+      "reg_lambda": 0.39396759377547214,
+      "subsample": 0.8650089137415928
+    }
+  },
+  "tuned": true,
+  "checks": {
+    "patient_overlap_train_test": 0.0,
+    "patient_overlap_train_calib": 0.0,
+    "patient_overlap_calib_test": 0.0
+  },
+  "models": {
+    "logreg": {
+      "n": 19773,
+      "prevalence": 0.11348808981945077,
+      "mean_predicted": 0.11379054118831795,
+      "auroc": 0.667041929701623,
+      "auprc": 0.2181176108564717,
+      "brier": 0.09639970952702921,
+      "brier_skill": 0.041833761070183995,
+      "o_e_ratio": 0.9973420341822029,
+      "calibration_intercept": -0.003120055783446349,
+      "calibration_slope": 1.113155833366197,
+      "ece": 0.011904823695591519,
+      "threshold": 0.14170301716116443,
+      "tp": 836,
+      "fp": 3052,
+      "fn": 1408,
+      "tn": 14477,
+      "sensitivity": 0.37254901960784315,
+      "specificity": 0.8258885275828627,
+      "ppv": 0.21502057613168724,
+      "npv": 0.911362920994649,
+      "alert_rate": 0.19663177059626763,
+      "f1": 0.27266797129810827,
+      "number_needed_to_evaluate": 4.650717703349282,
+      "ci": {
+        "auroc": [
+          0.6524773732301108,
+          0.6802872537771776
+        ],
+        "auprc": [
+          0.19797597707822054,
+          0.2444737260562516
+        ],
+        "brier": [
+          0.09259505892813544,
+          0.10039568292678108
+        ],
+        "o_e_ratio": [
+          0.9592531980933501,
+          1.0403149874680633
+        ]
+      }
+    },
+    "xgboost": {
+      "n": 19773,
+      "prevalence": 0.11348808981945077,
+      "mean_predicted": 0.1131177768111229,
+      "auroc": 0.6754071607742668,
+      "auprc": 0.23502608550913223,
+      "brier": 0.09545567934228666,
+      "brier_skill": 0.051216962077624495,
+      "o_e_ratio": 1.003273724020437,
+      "calibration_intercept": 0.0038416760977478173,
+      "calibration_slope": 1.1100372884361662,
+      "ece": 0.0073273375312731485,
+      "threshold": 0.15465165674686432,
+      "tp": 872,
+      "fp": 2927,
+      "fn": 1372,
+      "tn": 14602,
+      "sensitivity": 0.38859180035650626,
+      "specificity": 0.833019567573735,
+      "ppv": 0.22953408791787314,
+      "npv": 0.9141104294478528,
+      "alert_rate": 0.19213068325494362,
+      "f1": 0.2885983782889293,
+      "number_needed_to_evaluate": 4.356651376146789,
+      "ci": {
+        "auroc": [
+          0.6620360744466645,
+          0.6892426214410415
+        ],
+        "auprc": [
+          0.21402501975525293,
+          0.2615409848207185
+        ],
+        "brier": [
+          0.0915500794585396,
+          0.09949489289883615
+        ],
+        "o_e_ratio": [
+          0.9641797459644995,
+          1.047063041524434
+        ]
+      }
+    }
+  },
+  "paired_auroc_xgb_minus_logreg": {
+    "difference": 0.008365231072643753,
+    "ci_low": 0.004099884875136817,
+    "ci_high": 0.013675512832010218,
+    "p_value_two_sided": 0.0
+  },
+  "temporal": {
+    "logreg": {
+      "auroc": 0.6549789242383904,
+      "auprc": 0.20539006302893056,
+      "brier": 0.09390504232257332,
+      "o_e_ratio": 0.834640647513225,
+      "calibration_slope": 0.9231931961685649,
+      "prevalence": 0.10866720354338635,
+      "mean_predicted": 0.13019639513981915
+    },
+    "xgboost": {
+      "auroc": 0.658886520910031,
+      "auprc": 0.22139205215580054,
+      "brier": 0.09293233840665624,
+      "o_e_ratio": 0.8536592052470238,
+      "calibration_slope": 1.0048220101148708,
+      "prevalence": 0.10866720354338635,
+      "mean_predicted": 0.12729576230049133
+    }
+  },
+  "los": {
+    "test": {
+      "mae": 2.1917507648468018,
+      "rmse": 2.8332250985808587,
+      "r2": 0.09147381782531738
+    },
+    "features": [
+      "age_years",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "n_visits_prior_year",
+      "gender",
+      "admission_type",
+      "admission_source",
+      "medical_specialty",
+      "diag_1_cat"
+    ]
+  },
+  "unfamiliarity": {
+    "pca_components": 34,
+    "flag_rate_test": 0.01957214383249886,
+    "flag_quantile": 0.99
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "mapie": "1.6.0"
+  },
+  "build_seconds": 436.8
+}

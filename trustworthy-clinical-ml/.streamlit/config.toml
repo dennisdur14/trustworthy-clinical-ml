@@ -1,0 +1,29 @@
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+font = "sans-serif"
+codeFont = "monospace"
+baseRadius = "medium"
+showSidebarBorder = true
+
+[theme.dark]
+primaryColor = "#9887ef"
+backgroundColor = "#0f0d17"
+secondaryBackgroundColor = "#1b1828"
+textColor = "#ece9f5"
+borderColor = "#2e2a40"
+linkColor = "#b7a9ff"
+
+[theme.light]
+primaryColor = "#6a4ce2"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f3fb"
+textColor = "#1d1a29"
+borderColor = "#e3dff0"
+linkColor = "#5a3ed6"

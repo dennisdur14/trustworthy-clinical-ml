@@ -1,0 +1,7 @@
+experiment,setup,leaky,auroc,auprc,patient_overlap,auroc_inflation
+Patient overlap,Leaky: random row split,True,0.6589012776505663,0.21931826284027794,0.4034225890879807,0.0005759619986333009
+Patient overlap,Correct: split by patient,False,0.658325315651933,0.21588677381619217,0.0,0.0
+Future information,Leaky: count of ALL encounters,True,0.7860735436556632,0.30355346888399176,,0.10814733095918128
+Future information,Correct: count of PRIOR encounters,False,0.6779262126964819,0.22756270716441881,,0.0
+Preprocessing leakage,Leaky: target-encode before split,True,0.7054786590071233,0.2558548430951459,,0.027853088961237504
+Preprocessing leakage,Correct: encode inside training fold,False,0.6776255700458858,0.2307503469858666,,0.0

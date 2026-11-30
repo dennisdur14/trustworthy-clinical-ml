@@ -1,0 +1,15 @@
+# data are downloaded on demand from UCI (CC BY 4.0)
+data/raw/
+data/processed/
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# streamlit
+.streamlit/secrets.toml
+# os
+.DS_Store

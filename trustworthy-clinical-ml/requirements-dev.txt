@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+jupyter
+nbconvert
+nbformat
+ipykernel
