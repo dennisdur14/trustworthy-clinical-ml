@@ -83,7 +83,7 @@ trustworthy-clinical-ml/
 ## Quick start
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/trustworthy-clinical-ml.git
+git clone https://github.com/dennisdur14/trustworthy-clinical-ml.git
 cd trustworthy-clinical-ml
 python -m venv .venv && source .venv/bin/activate      # Python 3.11+
 pip install -r requirements.txt && pip install -e . --no-deps
